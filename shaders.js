@@ -232,4 +232,12 @@ float S=max(r.y/140.,1.5),T=floor(t*10.),a=0.,w=.7/S;vec2 c=floor(FC.xy/S),g=FC.
 #define C(v) w=v;k=floor(w.x*7.);P=(w-.5)*vec2(A,1)/min(A,1.);l=length(P);c=(w.y>.33?B(k):w.y>.25?B(6.-k)*(1.-mod(k,2.)):w.x<.18?vec3(0,.13,.3):w.x<.36?vec3(1):w.x<.54?vec3(.2,0,.42):vec3(.05+.07*step(.71,w.x)*step(w.x,.77)))*.78;c=mix(c,vec3(1),max(smoothstep(.006,0.,abs(l-.32)),smoothstep(.004,0.,min(abs(P.x),abs(P.y)))*step(l,.32)*.8));c*=step(abs(w.x-.5),.5)*step(abs(w.y-.5),.5);
 vec2 u=FC.xy/r,q,w,P,b;float A=r.x/r.y,T=mod(t,10.)/10.,n=floor(t/10.),g=smoothstep(.1,.55,T),M=smoothstep(.45,.9,T),S=max(r.y/200.,1.),Z=floor(t*12.),z=S*(1.+floor(M*3.)),k,l,h,e,y;vec3 c,D;q=(floor(FC.xy/z)+.5)*z/r+(vec2(H(Z+n),H(Z+.5))-.5)*.01*g;y=floor(FC.y/(S*5.));h=H(y*.13+Z*.37+n);q.x+=step(1.-g*.3*(1.-M*.7),h)*(H(h*7.)-.5)*.5*g;b=floor(FC.xy/(S*16.));h=H(dot(b,vec2(1.37,7.91))+floor(t*(2.+10.*g))*.71+n*3.1);if(h<g*.3*(1.-M))q+=(vec2(H(h*3.),H(h*5.))-.5)*.4*g;else if(h<g*.45)q.y=(b.y+1.)*S*16./r.y;e=FC.x/(S*3.);q.y+=M*M*1.4*(.25+.25*sin(q.x*6.+n*2.)+.1*sin(q.x*23.-n)+.8*pow(H(floor(e)+n),5.));q.x+=M*.015*sin(q.y*25.+t*4.);e=g*.008+M*.03;C((q+vec2(e,0)))D.r=c.r;C(q)D.g=c.g;C((q-vec2(e,0)))D.b=c.b;l=exp2(mix(7.,2.,g));D=floor(D*l+.3+.4*H(dot(FC.xy,vec2(12.9,78.2))+Z))/l;h=H(dot(b,vec2(3.1,1.7))+Z*.13+n);if(h>1.-g*g*.07*(1.-M))D=mix(vec3(1,0,1),vec3(0,1,.25),step(.5,H(dot(floor(FC.xy/S/2.),vec2(.37,1.13))+Z)));k=smoothstep(.9,.93,T);D=D*step(abs(u.y-.5),.5*(1.-k)+.003)*(1.+k*5.)*step(T,.935);P=FC.xy/r.y;D+=step(.94,T)*step(abs(P.x-.07),.014)*step(abs(P.y-.92),.005)*step(.5,fract(t*2.5))*.8;D*=smoothstep(0.,.02,T)*(1.-.25*dot(u-.5,u-.5));D+=(H(dot(FC.xy,vec2(12.9,78.2))+fract(t))-.5)*.04;o=vec4(D,1);`,
   },
+  {
+    titulo: 'Sin título',
+    autor: 'yonatan',
+    fuente: 'https://x.com/zozuar/status/1632908699067981824',
+    fecha: '2026-11-15',
+    codigo: String.raw`#define PI 3.141592653589793
+float i,e,R,s;vec3 q,p,d=vec3((.5*r-FC.xy)/r.y,.5);for(q=--q*rotate3D(PI,hsv(t/16.,.4,1.));i++<2e2;i>170.?e+=.001,d-=d+1.:d){o+=log(e*R+1.)/2e2;p=q+=d*e*R*.4;p=vec3(log(R=length(p))-t/8.*PI,e=-p.z/R,atan(p.x,p.y));for(s=1.;s<6e2;s+=s)e+=exp(cos(PI*(dot(cos(p*s),p/p)))-1.5)/s;}`,
+  },
 ];
